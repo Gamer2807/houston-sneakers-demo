@@ -109,6 +109,7 @@ svg .fill { fill: currentColor; stroke: none; }
 .demo-bar__theme svg { width: 14px; height: 14px; }
 .demo-bar__theme[aria-pressed="true"] { background: #111; color: #ffd400; }
 @media (max-width: 520px) { .demo-bar__more { display: none; } .demo-bar { gap: 8px; } }
+@media (max-width: 360px) { .demo-bar { gap: 6px; font-size: 11.5px; } .demo-bar b { padding: 1px 6px; } .demo-bar__theme { padding: 0 5px; margin-left: 0; } }
 @media (max-width: 360px) { .demo-bar__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
 .demo-bar__theme::after { content: ""; position: absolute; inset: -4px; }  /* bigger tap target */
 .demo-bar__theme { position: relative; }
@@ -141,6 +142,22 @@ svg .fill { fill: currentColor; stroke: none; }
 .hero h1 { font: 800 clamp(30px, 7.4vw, 66px)/1.04 var(--display); margin: 0; max-width: 14ch; letter-spacing: -.01em; text-wrap: balance; }
 .hero__lead { color: var(--text-2); max-width: 44ch; margin: 16px 0 0; font-size: 16px; text-wrap: pretty; }
 .hero__lead b { color: var(--text); font-variant-numeric: tabular-nums; }
+/* Payment and contact perks under the lead */
+.perks { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.perk {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 5px 12px 5px 6px;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--bg-2); font-size: 13.5px; font-weight: 500;
+}
+.perk--wa { padding-left: 10px; cursor: pointer; color: inherit; transition: transform var(--press) var(--ease-out), border-color var(--press) ease; }
+.perk--wa svg { width: 17px; height: 17px; color: var(--wa); }
+.perk--wa:active { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) { .perk--wa:hover { border-color: var(--wa); } }
+/* Kaspi red, darkened to 4.6:1 behind white text */
+.kaspi-tag { background: #d93a28; color: #fff; border-radius: 6px; padding: 1px 6px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+.kaspi { margin: 10px 0 0; font-size: 14px; color: var(--text-2); line-height: 1.7; }
+.kaspi b { color: var(--text); font-variant-numeric: tabular-nums; }
+.kaspi .muted { font-size: 12.5px; white-space: nowrap; }
+.link-btn { background: none; border: 0; padding: 0; color: var(--text); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-size: 14px; }
 @media (min-width: 900px) {
   .hero { grid-template-columns: 1.15fr 1fr; padding-top: 56px; padding-bottom: 24px; }
   .hero__art { display: block; position: relative; height: 360px; }
@@ -234,6 +251,8 @@ svg .fill { fill: currentColor; stroke: none; }
 .btn { border: 0; border-radius: 14px; min-height: 52px; padding: 0 22px; font-weight: 700; font-size: 16px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
 .btn--ghost { background: var(--bg-2); border: 1px solid var(--line); }
 .btn--wa { width: 100%; background: var(--wa); color: #06210f; margin-top: 20px; }
+/* The order button stays in view while the product scrolls; the spread shadow is a backing plate */
+.sheet .btn--wa { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 2; box-shadow: 0 0 0 12px var(--bg-2); }
 .btn--wa svg { width: 22px; height: 22px; }
 
 /* Hover only where a real pointer can hover (no sticky hover after a tap) */
@@ -263,10 +282,10 @@ svg .fill { fill: currentColor; stroke: none; }
 }
 .sheet.is-closing .sheet__scrim { animation: fade-out 200ms var(--ease-out) both; }
 .sheet.is-closing .sheet__card { animation: sheet-out 200ms var(--ease-out) both; }
-@media (min-width: 900px) {
+@media (min-width: 700px) {
   .sheet { align-items: center; padding: 24px; }
   .sheet__card {
-    max-width: 1040px; border-radius: 24px; display: grid; grid-template-columns: 1.1fr 1fr; overflow: hidden;
+    max-width: 1040px; border-radius: 24px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); overflow: hidden;
     max-height: calc(100vh - var(--demo-h) - 48px); max-height: calc(100dvh - var(--demo-h) - 48px);
     animation: modal-in 260ms var(--ease-out) both;
   }
@@ -279,7 +298,11 @@ svg .fill { fill: currentColor; stroke: none; }
   display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
   aspect-ratio: 3 / 4; max-height: 62vh; max-height: 62svh;
 }
-@media (min-width: 900px) { .gal__track { max-height: none; height: 100%; } }
+@media (min-width: 700px) {
+  /* side-by-side modal: the photo fills its column instead of sizing the column from a 3:4 box */
+  .sheet__card .gal { min-width: 0; overflow: hidden; min-height: min(560px, calc(100dvh - var(--demo-h) - 48px)); }
+  .gal__track { aspect-ratio: auto; max-height: none; height: 100%; }
+}
 .gal__track::-webkit-scrollbar { display: none; }
 .gal__track img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: center; }
 .gal__dots { position: absolute; bottom: 12px; left: 0; right: 0; display: flex; justify-content: center; gap: 6px; pointer-events: none; }
@@ -295,7 +318,7 @@ svg .fill { fill: currentColor; stroke: none; }
 .gal__nav:disabled { opacity: 0; pointer-events: none; }
 @media (hover: none) { .gal__nav { display: none; } }
 .info { padding: 22px 18px calc(28px + env(safe-area-inset-bottom, 0px)); }
-@media (min-width: 900px) { .info { padding: 34px 32px; } }
+@media (min-width: 700px) { .info { padding: 34px 32px; } }
 .info__brand { margin: 0 0 6px; color: var(--accent-ink); font-weight: 600; font-size: 14px; }
 .info h2 { font: 700 24px/1.2 var(--display); margin: 0 0 12px; text-wrap: balance; overflow-wrap: anywhere; }
 .info__desc { color: var(--text-2); margin: 14px 0 0; }
