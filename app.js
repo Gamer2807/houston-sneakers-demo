@@ -8,9 +8,6 @@
   const FRESH_MAX = 12;
   const SIZE_RANGE = [36, 37, 38, 39, 40, 41, 42, 43, 44, 45];
   const CLOSE_MS = 200;         // matches the sheet-out animation in styles.css
-  // Kaspi 0-0-12: the card shows price / 12 per month from this price up. Confirm the real terms with the shop.
-  const KASPI_MONTHS = 12;
-  const KASPI_MIN = 5000;
   const ASK_MESSAGE = "Здравствуйте! У меня вопрос по обуви.";
   // Price bands (tenge): a product is in a band when min < price <= max.
   const PRICE_BANDS = [
@@ -224,10 +221,6 @@
     $("#pName").textContent = p.n;
     const d = pct(p);
     $("#pPrice").innerHTML = `<b>${fmt(p.p)}</b>${p.o ? `<s>${fmt(p.o)}</s><span class="badge">−${d}%</span>` : ""}`;
-    const kaspi = $("#pKaspi");
-    kaspi.hidden = p.p < KASPI_MIN;
-    kaspi.innerHTML = kaspi.hidden ? "" :
-      `или <b>${fmt(Math.ceil(p.p / KASPI_MONTHS))}</b> × ${KASPI_MONTHS} мес. <span class="kaspi-tag">Kaspi 0-0-12</span> <span class="muted">условия уточнит менеджер</span>`;
     $("#pDesc").innerHTML = p.d ? p.d.split(/\n+/).map((l) => `<p>${esc(l.trim())}</p>`).join("") : "";
     $("#gal").innerHTML = p.g
       .map((u, i) => `<img src="${u}" alt="${esc(p.n)}, фото ${i + 1} из ${p.g.length}" width="750" height="1000" decoding="async" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}>`)

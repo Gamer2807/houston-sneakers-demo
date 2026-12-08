@@ -15,7 +15,7 @@
 (function () { var t = new URLSearchParams(location.search).get("t");
   try { if (t) localStorage.setItem("hs-theme", t); else t = localStorage.getItem("hs-theme"); } catch (e) {}
   if (t === "light") document.documentElement.dataset.theme = "light"; })();</script>
-<link rel="stylesheet" href="styles.css?v=16">
+<link rel="stylesheet" href="styles.css?v=17">
 </head>
 <body>
 
@@ -129,7 +129,7 @@
       <p class="info__brand" id="pBrand" translate="no"></p>
       <h2 id="pName" translate="no"></h2>
       <div class="price price--big" id="pPrice"></div>
-      <p class="kaspi" id="pKaspi" hidden></p>
+      <p class="kaspi"><span class="kaspi-tag">Kaspi</span> Можно в рассрочку 0-0-12 или с Kaspi&nbsp;Red <span class="muted">условия уточнит менеджер</span></p>
       <div class="info__desc" id="pDesc"></div>
       <div class="sizes" id="sizesBox">
         <div class="sizes__head"><h3 id="sizesTitle">Размер</h3><span class="muted" id="sizeNote" aria-live="polite"></span></div>
@@ -161,6 +161,6 @@
 </div>
 
 <script src="data/catalog.js?v=9"></script>
-<script src="app.js?v=16"></script>
+<script src="app.js?v=17"></script>
 </body>
 </html>
