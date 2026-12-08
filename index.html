@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#ffd400">
+<title>Houston Sneakers — демо сайта</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://media.mssg.space" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>/* demo only: dark or light variant, ?t=light or the toggle in the demo bar */
+(function () { var t = new URLSearchParams(location.search).get("t");
+  try { if (t) localStorage.setItem("hs-theme", t); else t = localStorage.getItem("hs-theme"); } catch (e) {}
+  if (t === "light") document.documentElement.dataset.theme = "light"; })();</script>
+<link rel="stylesheet" href="styles.css?v=12">
+</head>
+<body>
+
+<a class="skip" href="#catalog">Перейти к каталогу</a>
+
+<div class="demo-bar" role="note">
+  <b>ДЕМО</b>
+  <span class="demo-bar__long">Пример сайта для Houston Sneakers. Заказы отсюда не отправляются</span>
+  <span class="demo-bar__short">Заказы не отправляются</span>
+  <button class="demo-bar__theme" id="themeBtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="demo-bar__label">Светлая<span class="demo-bar__more"> версия</span></span></button>
+</div>
+
+<header class="top">
+  <div class="wrap top__row">
+    <a class="logo" href="./" aria-label="Houston Sneakers, на главную" translate="no">
+      <span class="logo__mark">HOUSTON</span>
+      <span class="logo__sub">sneakers astana</span>
+    </a>
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" name="q" type="search" placeholder="Поиск…" aria-label="Поиск по каталогу"
+             autocomplete="off" spellcheck="false" enterkeyhint="search">
+    </label>
+    <a class="ig" href="https://www.instagram.com/houston.sneakers.astana" target="_blank" rel="noopener" aria-label="Instagram магазина">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" class="fill"/></svg>
+    </a>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="hero__text">
+      <h1>Кроссовки и&nbsp;зимняя обувь в&nbsp;Астане</h1>
+      <p class="hero__lead"><b id="statCount">—</b>&nbsp;моделей. Выберите модель и размер — заказ уйдёт в WhatsApp одним нажатием, без скриншотов и директа.</p>
+    </div>
+    <div class="hero__art" id="heroArt" aria-hidden="true"></div>
+  </section>
+
+  <section class="fresh" aria-labelledby="freshTitle">
+    <div class="wrap"><h2 class="fresh__title" id="freshTitle">Новое на этой неделе</h2></div>
+    <ul class="fresh__track" id="fresh"></ul>
+  </section>
+
+  <section class="filters" id="catalog" aria-label="Каталог">
+    <div class="wrap">
+      <div class="chips" id="cols" role="group" aria-label="Подборки"></div>
+      <div class="chips chips--brand" id="brands" role="group" aria-label="Бренды"></div>
+      <div class="chips chips--brand" id="prices" role="group" aria-label="Цена"></div>
+      <div class="bar">
+        <span class="count" id="count" aria-live="polite"></span>
+        <label class="sort"><span class="sort__label">Сортировка</span>
+          <select id="sort" name="sort">
+            <option value="new">Сначала новые</option>
+            <option value="cheap">Сначала дешевле</option>
+            <option value="dear">Сначала дороже</option>
+            <option value="sale">Самая большая скидка</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <ul class="grid" id="grid"></ul>
+    <div class="empty" id="empty" hidden>
+      <p>По этому запросу ничего нет.</p>
+      <button class="btn btn--ghost" id="reset">Сбросить фильтры</button>
+    </div>
+    <div class="more"><button id="more" class="btn btn--ghost" hidden>Показать ещё</button></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div>
+      <div class="logo logo--foot" translate="no"><span class="logo__mark">HOUSTON</span><span class="logo__sub">sneakers astana</span></div>
+      <p class="muted">Каталог и цены взяты с текущей страницы магазина на mssg.me.</p>
+    </div>
+    <div>
+      <h3>Связь</h3>
+      <p><a href="https://www.instagram.com/houston.sneakers.astana" target="_blank" rel="noopener">Instagram @houston.sneakers.astana</a></p>
+      <p class="muted">WhatsApp и Kaspi подключаются в рабочей версии.</p>
+    </div>
+    <div>
+      <h3>Доставка и оплата</h3>
+      <p class="muted">Здесь будут условия магазина: город, сроки, самовывоз, Kaspi.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Product sheet -->
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet__scrim" data-close></div>
+  <article class="sheet__card" role="dialog" aria-modal="true" aria-labelledby="pName">
+    <button class="x" data-close aria-label="Закрыть">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="gal">
+      <div class="gal__track" id="gal" aria-label="Фото модели"></div>
+      <div class="gal__dots" id="dots" aria-hidden="true"></div>
+      <button class="gal__nav gal__nav--prev" data-step="-1" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="gal__nav gal__nav--next" data-step="1" aria-label="Следующее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="info">
+      <p class="info__brand" id="pBrand" translate="no"></p>
+      <h2 id="pName" translate="no"></h2>
+      <div class="price price--big" id="pPrice"></div>
+      <div class="info__desc" id="pDesc"></div>
+      <div class="sizes" id="sizesBox">
+        <div class="sizes__head"><h3 id="sizesTitle">Размер</h3><span class="muted" id="sizeNote" aria-live="polite"></span></div>
+        <div class="sizes__list" id="sizes" role="group" aria-labelledby="sizesTitle"></div>
+      </div>
+      <button class="btn btn--wa" id="order">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .3-3.3-.7-2.8-1.2-4.6-4.1-4.7-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.8-.1 1.4Z"/></svg>
+        <span>Заказать в WhatsApp</span>
+      </button>
+      <p class="muted small">Магазин ответит в WhatsApp, уточнит наличие размера и доставку.</p>
+    </div>
+  </article>
+</div>
+
+<!-- Order preview (demo only) -->
+<div class="sheet sheet--center" id="preview" hidden>
+  <div class="sheet__scrim" data-close-preview></div>
+  <article class="pv" role="dialog" aria-modal="true" aria-labelledby="pvTitle">
+    <div class="pv__head">
+      <span class="pv__ava" aria-hidden="true">H</span>
+      <div><b id="pvTitle">Houston Sneakers</b><span>WhatsApp</span></div>
+    </div>
+    <div class="pv__chat">
+      <div class="bubble" id="pvMsg"></div>
+    </div>
+    <p class="pv__note"><b>Это демо.</b> В рабочей версии кнопка сразу откроет WhatsApp магазина с этим сообщением, покупателю останется нажать «Отправить».</p>
+    <button class="btn btn--ghost" id="pvOk" data-close-preview>Понятно</button>
+  </article>
+</div>
+
+<script src="data/catalog.js?v=9"></script>
+<script src="app.js?v=12"></script>
+</body>
+</html>

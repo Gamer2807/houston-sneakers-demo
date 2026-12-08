@@ -1,0 +1,11 @@
+# Only the site itself goes to GitHub. PLAN.md, README.md, pitch/, tools/,
+# data/raw.json and .claude/ stay on this computer.
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/styles.css
+!/app.js
+!/data/
+/data/*
+!/data/catalog.js
